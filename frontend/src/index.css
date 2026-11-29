@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #0f172a;
+  --brand-accent: #38bdf8;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #a4-print-sheet,
+  #a4-print-sheet * {
+    visibility: visible;
+  }
+  #a4-print-sheet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm;
+    margin: 0;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+    line-height: 1.75 !important;
+  }
+}
