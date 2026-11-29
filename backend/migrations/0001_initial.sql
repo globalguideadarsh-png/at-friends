@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS users (
   plan_tier TEXT NOT NULL DEFAULT 'free' CHECK (plan_tier IN ('free', 'premium')),
   credits_remaining INTEGER NOT NULL DEFAULT 5,
   total_documents_created INTEGER NOT NULL DEFAULT 0,
-  preferred_language TEXT NOT NULL DEFAULT 'hi' CHECK (preferred_language IN ('hi', 'en')),
+  preferred_language TEXT NOT NULL DEFAULT 'hi' CHECK (preferred_language IN ('hi','en','mr','bn','gu','ta','te','kn','ml','pa','or','ur')),
   retention_days INTEGER NOT NULL DEFAULT 90 CHECK (retention_days BETWEEN 1 AND 365),
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   last_active_at TEXT NOT NULL DEFAULT (datetime('now'))
@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS user_documents (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   template_id TEXT REFERENCES templates(id) ON DELETE SET NULL,
   title TEXT NOT NULL,
-  language TEXT NOT NULL CHECK (language IN ('hi', 'en')),
+  language TEXT NOT NULL CHECK (language IN ('hi','en','mr','bn','gu','ta','te','kn','ml','pa','or','ur')),
   input_data_json TEXT NOT NULL,
   content TEXT NOT NULL,
   expires_at TEXT NOT NULL,
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS ai_usage_logs (
   id TEXT PRIMARY KEY,
   user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
   template_id TEXT REFERENCES templates(id) ON DELETE SET NULL,
-  language TEXT NOT NULL CHECK (language IN ('hi', 'en')),
+  language TEXT NOT NULL CHECK (language IN ('hi','en','mr','bn','gu','ta','te','kn','ml','pa','or','ur')),
   prompt_tokens INTEGER NOT NULL DEFAULT 0,
   completion_tokens INTEGER NOT NULL DEFAULT 0,
   estimated_cost_usd REAL NOT NULL DEFAULT 0,
@@ -157,3 +157,4 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   PRIMARY KEY (rate_key, window_start)
 );
 CREATE INDEX IF NOT EXISTS idx_rate_limits_window ON rate_limits(window_start);
+  
