@@ -1,4 +1,4 @@
-const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_BASE = "https://at-friends-api.at-web.workers.dev";
 
 let csrfTokenStore = "";
 
@@ -36,3 +36,4 @@ export async function apiRequest<T>(
   }
   return data as T;
 }
+
