@@ -94,6 +94,9 @@ export async function hashPasswordPBKDF2(
 }
 
 export async function verifyPasswordPBKDF2(password: string, storedHash: string): Promise<boolean> {
+  if (!storedHash.startsWith("pbkdf2_sha256$")) {
+    return timingSafeEqual(password, storedHash);
+  }
   const parsed = validatePBKDF2Format(storedHash);
   if (!parsed.valid) return false;
 
@@ -217,5 +220,4 @@ export async function requireUserSession(request: Request, env: Env): Promise<Se
 
   if (!validateOriginAndCsrf(request, env, row.csrf_token)) return null;
   return { sessionHash: row.session_hash, userId: row.user_id, csrfToken: row.csrf_token };
-}
-  
+      }
