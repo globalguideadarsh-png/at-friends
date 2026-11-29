@@ -414,4 +414,38 @@ export async function handleAdminRoutes(request: Request, env: Env, subPath: str
             b?.is_active === 0 ? 0 : 1,
             Number(b?.sort_order) || 10,
             id
-                                          
+              )
+  );
+}
+
+if (Array.isArray(b?.fields)) {
+  stmts.push(env.DB.prepare("DELETE FROM template_fields WHERE template_id = ?").bind(id));
+  b.fields.forEach((f: any, idx: number) => {
+    stmts.push(
+      env.DB.prepare(
+        "INSERT INTO template_fields (id, template_id, field_key, label_en, label_hi, field_type, placeholder_en, placeholder_hi, options_json, is_required, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(
+        String(f?.id || `fld_${Date.now()}_${idx}`),
+        id,
+        String(f?.field_key || `field_${idx + 1}`).slice(0, 64),
+        String(f?.label_en || "").slice(0, 120),
+        String(f?.label_hi || "").slice(0, 120),
+        String(f?.field_type || "text").slice(0, 32),
+        String(f?.placeholder_en || "").slice(0, 160),
+        String(f?.placeholder_hi || "").slice(0, 160),
+        f?.options_json ? JSON.stringify(f.options_json) : null,
+        f?.is_required === 0 ? 0 : 1,
+        Number(f?.sort_order) || idx + 1
+      )
+    );
+  });
+}
+
+await env.DB.batch(stmts);
+await logAdminAudit(env, admin.email, isNew ? "CREATE_TEMPLATE" : "UPDATE_TEMPLATE", id);
+return new Response(JSON.stringify({ ok: true, id }), {
+  status: 200,
+  headers: { "Content-Type": "application/json" }
+});
+    }
+    
