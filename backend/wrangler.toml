@@ -4,6 +4,6 @@ compatibility_date = "2026-11-01"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "at_friends_db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_name = "at-friends-db"
+database_id = "d2e63fbb-9ad4-4311-8b5d-62971d4b2426"
 migrations_dir = "migrations"
